@@ -82,7 +82,7 @@ button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:12p
 .pick input{position:absolute;inset:0;opacity:0;width:100%}
 .pick svg{width:22px;height:22px}
 .tabs{display:flex;gap:4px;padding-bottom:8px}
-.tabs button{flex:1;min-height:40px;border-radius:12px;font-weight:800;color:var(--mute)}
+.tabs button{flex:1;min-height:40px;border-radius:12px;font-weight:800;color:var(--mute);font-size:15px;padding:0 4px}
 .tabs button[aria-selected=true]{background:var(--soft);color:var(--ink)}
 </style>
 <nav class="strip" aria-label="Dias">
@@ -97,6 +97,7 @@ button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:12p
       <button role="tab" data-t="dia" aria-selected="true">Dia</button>
       <button role="tab" data-t="prox" aria-selected="false">Próximos</button>
       <button role="tab" data-t="cli" aria-selected="false">Clientes</button>
+      <button role="tab" data-t="rel" aria-selected="false">Relatórios</button>
     </div>
   </div>
 </nav>
@@ -135,6 +136,48 @@ main{padding-top:10px}
 .copyday{margin-top:16px;width:100%;border:1px dashed var(--line);color:var(--mute);font-weight:800}
 .calnote{margin:14px 0 0;padding:12px;border-radius:14px;background:var(--card);font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:center}
 .calnote button{flex:none;background:var(--sun);color:var(--seed);font-weight:800;padding:0 14px}
+.rp-per{display:flex;gap:4px;background:var(--card);border-radius:14px;padding:4px;margin-top:4px}
+.rp-per button{flex:1;min-height:40px;border-radius:10px;font-weight:800;color:var(--mute)}
+.rp-per button[aria-selected=true]{background:var(--sel);color:var(--selfg)}
+.rp-nav{display:flex;align-items:center;gap:8px;margin:10px 0}
+.rp-nav b{flex:1;text-align:center;font-size:17px;font-weight:900}
+.rp-nav button{width:44px;font-size:26px;background:var(--card)}
+.rp-big{background:var(--sun);color:var(--seed);border-radius:20px;padding:16px 18px}
+.rp-big small{display:block;font-weight:800;font-size:14px}
+.rp-big strong{display:block;font:900 clamp(34px,10vw,46px)/1.1 var(--h)}
+.rp-big span{font-weight:700}
+.rp-kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(min-width:600px){.rp-kpi{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rp-kpi div{background:var(--card);border-radius:16px;padding:10px 14px}
+.rp-kpi small{display:block;color:var(--mute);font-weight:700;font-size:13px}
+.rp-kpi b{font:900 22px/1.2 var(--h)}
+.rp-pend{margin-top:10px;background:var(--soft);border-radius:16px;padding:12px 14px;font-size:14px;display:grid;gap:8px}
+.rp-pend button{background:var(--sel);color:var(--selfg);font-weight:800;justify-self:start;padding:0 16px}
+.rp-fut{color:var(--mute);font-size:14px;margin:10px 0 0}
+.rp-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rp-met{display:flex;gap:4px;margin-bottom:6px}
+.rp-met button{min-height:34px;padding:0 10px;border-radius:99px;font-size:13px;font-weight:800;background:var(--card);color:var(--mute)}
+.rp-met button[aria-pressed=true]{background:var(--sun);color:var(--seed)}
+.rp-cols{display:flex;gap:6px;align-items:stretch;height:170px;padding-top:6px}
+.rp-cols.many{gap:2px}
+.rp-col{flex:1;display:flex;flex-direction:column;gap:4px;padding:0;min-height:0;border-radius:6px}
+.rp-col .c{flex:1;display:flex;align-items:flex-end;background:var(--card);border-radius:6px;overflow:hidden}
+.rp-col i{display:block;width:100%;background:var(--petal);border-radius:6px 6px 0 0}
+.rp-col .l{font-size:11px;color:var(--mute);font-weight:700;white-space:nowrap;text-align:center}
+.rp-rows{display:grid;gap:2px}
+.rp-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:4px 10px;align-items:center;text-align:left;padding:8px 4px;border-bottom:1px solid var(--line);border-radius:0}
+.rp-row .l{font-weight:900}
+.rp-row .bar,.rp-svc .bar{height:12px;background:var(--card);border-radius:6px;overflow:hidden}
+.rp-row .bar i,.rp-svc .bar i{display:block;height:100%;background:var(--petal);border-radius:6px}
+.rp-row .v{font-weight:800;font-size:14px}
+.rp-row .sub{grid-column:2/4;font-size:12px;color:var(--mute)}
+.rp-tab{display:grid;gap:10px}
+.rp-svc .t{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+.rp-svc small{color:var(--mute)}
+.rp-li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rp-li span{color:var(--mute);text-align:right}
+.rp-act{display:flex;gap:8px;margin:20px 0 6px}
+.rp-act button{flex:1;background:var(--card);border:1px solid var(--line);font-weight:800}
 </style>
 <main class="wrap" id="main" aria-live="polite"></main>
 
@@ -216,7 +259,7 @@ main{padding-top:10px}
     <datalist id="svcList"></datalist>
     <div class="two">
       <div class="f"><label for="fStatus">Situação</label><select id="fStatus"><option value="marcado">Marcado</option><option value="confirmado">Confirmado</option><option value="feito">Atendido</option><option value="faltou">Faltou</option></select></div>
-      <div class="f"><label for="fPrice">Valor (opcional)</label><input id="fPrice" inputmode="decimal" placeholder="R$ 0,00"></div>
+      <div class="f"><label for="fPrice">Valor cobrado</label><input id="fPrice" inputmode="decimal" placeholder="R$ 0,00"></div>
     </div>
     <div class="f"><label for="fNote">Observações</label><textarea id="fNote" placeholder="Algo para lembrar"></textarea></div>
     <p class="clash hide" id="clash"></p>
@@ -548,6 +591,7 @@ function render(){
     if(ext.length)h+=' · '+ext.length+' na agenda do celular';
     $('#daySum').innerHTML=h;
   }else if(tab==='prox'){$('#dayTitle').textContent='Próximos';const n=L.filter(x=>x.date>=today()).length;$('#daySum').textContent=n?n+' horários marcados daqui pra frente':'Nada marcado ainda'}
+  else if(tab==='rel'){const r=rRange(),st=stats(rItems());$('#dayTitle').textContent='Relatórios';$('#daySum').innerHTML=esc(r.label)+' · <b>'+money(st.val)+'</b> · '+fmtH(st.min)+' trabalhadas'}
   else{$('#dayTitle').textContent='Clientes';$('#daySum').textContent=clients().length+' clientes na agenda'}
   renderDays();
   const m=$('#main');
@@ -561,6 +605,8 @@ function render(){
     const up=L.filter(x=>x.date>=today()).sort(byTime);
     let h='',last='';up.forEach(x=>{if(x.date!==last){h+='<h2 class="grp">'+esc(rel(x.date))+'</h2>';last=x.date}h+=card(x,false)});
     m.innerHTML=up.length?h:emptyHTML();
+  }else if(tab==='rel'){
+    m.innerHTML=reportHTML();
   }else{
     const cs=clients().filter(c=>!q||(c.name+' '+c.phone).toLowerCase().includes(q.toLowerCase()));
     const keep=document.activeElement&&document.activeElement.id==='q';
@@ -585,6 +631,102 @@ function clients(){
   list().sort(byTime).forEach(x=>{const k=x.phone||('n:'+x.name.toLowerCase());const c=m[k]||(m[k]={key:k,name:x.name,phone:x.phone,n:0,last:x,next:null,svc:x.svc,dur:x.dur});
     c.n++;c.name=x.name;if(x.date<=today())c.last=x;if(x.date>=today()&&!c.next)c.next=x;c.svc=x.svc||c.svc;c.dur=x.dur||c.dur});
   return Object.keys(m).map(k=>m[k]).sort((a,b)=>a.name.localeCompare(b.name,'pt'));
+}
+
+/* ---------- relatórios ---------- */
+let rp='mes',ra=today(),rm='val';
+const money=n=>{try{return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}catch(e){return'R$ '+n.toFixed(2).replace('.',',')}};
+function parseMoney(s){
+  s=String(s||'').replace(/[^\d,.]/g,'');if(!s)return 0;
+  if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');
+  else if((s.match(/\./g)||[]).length>1||/\.\d{3}$/.test(s))s=s.replace(/\./g,'');
+  const n=parseFloat(s);return isFinite(n)?n:0;
+}
+const fmtMoneyIn=n=>n.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const fmtH=m=>{m=Math.round(m);const h=Math.floor(m/60),mi=m%60;return h&&mi?h+' h '+mi+' min':h?h+' h':mi+' min'};
+const nowHM=()=>pad(new Date().getHours())+':'+pad(new Date().getMinutes());
+const isPast=x=>x.date<today()||(x.date===today()&&endT(x)<=nowHM());
+function rRange(){
+  const a=pd(ra);let s,e,label;
+  if(rp==='dia'){s=a;e=add(a,1);label=rel(ra)+(rel(ra)!==cap(longDate(ra))?', '+longDate(ra).split(', ')[1]:'')}
+  else if(rp==='sem'){s=add(a,-((a.getDay()+6)%7));e=add(s,7);const l=add(e,-1);label='Semana de '+s.getDate()+(s.getMonth()!==l.getMonth()?' de '+MO[s.getMonth()]:'')+' a '+l.getDate()+' de '+MO[l.getMonth()]}
+  else if(rp==='mes'){s=new Date(a.getFullYear(),a.getMonth(),1);e=new Date(a.getFullYear(),a.getMonth()+1,1);label=cap(MO[a.getMonth()])+' de '+a.getFullYear()}
+  else{s=new Date(a.getFullYear(),0,1);e=new Date(a.getFullYear()+1,0,1);label='Ano de '+a.getFullYear()}
+  return{s:ymd(s),e:ymd(e),sd:s,label:label};
+}
+function shiftR(k){const a=pd(ra);ra=rp==='dia'?ymd(add(a,k)):rp==='sem'?ymd(add(a,7*k)):rp==='mes'?ymd(new Date(a.getFullYear(),a.getMonth()+k,1)):ymd(new Date(a.getFullYear()+k,0,1));render()}
+function stats(arr){
+  const d=arr.filter(x=>x.status==='feito');
+  const fut=arr.filter(x=>x.status!=='feito'&&x.status!=='faltou'&&!isPast(x));
+  return{n:d.length,min:d.reduce((a,x)=>a+(+x.dur||0),0),val:d.reduce((a,x)=>a+parseMoney(x.price),0),
+    falt:arr.filter(x=>x.status==='faltou').length,pend:arr.filter(x=>(x.status==='marcado'||x.status==='confirmado')&&isPast(x)),
+    fn:fut.length,fval:fut.reduce((a,x)=>a+parseMoney(x.price),0)};
+}
+function rItems(){const r=rRange();return list().filter(x=>x.date>=r.s&&x.date<r.e).sort(byTime)}
+function buckets(arr,r){
+  const b=[];
+  if(rp==='sem'||rp==='mes'){
+    const n=rp==='sem'?7:Math.round((pd(r.e)-r.sd)/864e5);
+    for(let i=0;i<n;i++){const d=add(r.sd,i),k=ymd(d);b.push({k:k,lab:rp==='sem'?WDS[d.getDay()]+' '+d.getDate():String(d.getDate()),items:arr.filter(x=>x.date===k)})}
+  }else if(rp==='ano'){
+    for(let i=0;i<12;i++){const k=r.sd.getFullYear()+'-'+pad(i+1);b.push({k:k,lab:cap(MO[i].slice(0,3)),full:cap(MO[i]),items:arr.filter(x=>x.date.slice(0,7)===k)})}
+  }
+  b.forEach(x=>{x.st=stats(x.items);x.v=rm==='val'?x.st.val:rm==='min'?x.st.min:x.st.n});
+  return b;
+}
+const mv=(v)=>rm==='val'?money(v):rm==='min'?fmtH(v):v+(v===1?' atendimento':' atendimentos');
+function groupBy(arr,key){
+  const m={};arr.filter(x=>x.status==='feito').forEach(x=>{const k=key(x)||'Sem serviço';const g=m[k]||(m[k]={k:k,n:0,min:0,val:0});g.n++;g.min+=+x.dur||0;g.val+=parseMoney(x.price)});
+  return Object.keys(m).map(k=>m[k]).sort((a,b)=>b.val-a.val||b.n-a.n);
+}
+function reportHTML(){
+  const r=rRange(),arr=rItems(),s=stats(arr);
+  let h='<div class="rp-per" role="tablist">'+[['dia','Dia'],['sem','Semana'],['mes','Mês'],['ano','Ano']].map(p=>'<button data-rp="'+p[0]+'" aria-selected="'+(rp===p[0])+'">'+p[1]+'</button>').join('')+'</div>';
+  h+='<div class="rp-nav"><button data-rs="-1" aria-label="Anterior">‹</button><b>'+esc(r.label)+'</b><button data-rs="1" aria-label="Próximo">›</button></div>';
+  h+='<div class="rp-big"><small>Faturamento</small><strong>'+money(s.val)+'</strong><span>'+s.n+' '+(s.n===1?'atendimento feito':'atendimentos feitos')+'</span></div>';
+  h+='<div class="rp-kpi">'+[['Horas trabalhadas',fmtH(s.min)],['Atendimentos',s.n],['Valor médio',s.n?money(s.val/s.n):'—'],['Faltas',s.falt]].map(k=>'<div><small>'+k[0]+'</small><b>'+esc(k[1])+'</b></div>').join('')+'</div>';
+  if(s.pend.length)h+='<div class="rp-pend"><span><b>'+s.pend.length+(s.pend.length===1?' horário já passou':' horários já passaram')+'</b> e '+(s.pend.length===1?'ainda não está marcado':'ainda não estão marcados')+' como atendido, por isso '+(s.pend.length===1?'não entra':'não entram')+' no relatório.</span><button data-rdone>Marcar como atendidos</button></div>';
+  if(s.fn)h+='<p class="rp-fut">Ainda agendado neste período: <b>'+s.fn+' '+(s.fn===1?'horário':'horários')+'</b>'+(s.fval?' · previsão de '+money(s.fval):'')+'</p>';
+  if(rp!=='dia'){
+    const b=buckets(arr,r),mx=Math.max.apply(null,b.map(x=>x.v).concat([0]));
+    h+='<div class="rp-hd"><h2 class="grp">'+(rp==='ano'?'Mês a mês':'Dia a dia')+'</h2><div class="rp-met">'+[['val','Valor'],['min','Horas'],['n','Qtd.']].map(p=>'<button data-rm="'+p[0]+'" aria-pressed="'+(rm===p[0])+'">'+p[1]+'</button>').join('')+'</div></div>';
+    if(rp==='ano'){
+      h+='<div class="rp-rows">'+b.map(x=>'<button class="rp-row" data-rgo="'+x.k+'-01"><span class="l">'+x.lab+'</span><span class="bar"><i style="width:'+(mx?Math.max(x.v?2:0,x.v/mx*100):0)+'%"></i></span><span class="v">'+esc(mv(x.v))+'</span><span class="sub">'+x.st.n+' atend. · '+fmtH(x.st.min)+' · '+money(x.st.val)+'</span></button>').join('')+'</div>';
+      const best=b.slice().sort((a,c)=>c.st.val-a.st.val)[0];
+      if(best&&best.st.val)h+='<p class="rp-fut">Melhor mês: <b>'+best.full+'</b>, com '+money(best.st.val)+'. Média por mês com atendimento: '+money(s.val/Math.max(1,b.filter(x=>x.st.n).length))+'.</p>';
+    }else{
+      h+='<div class="rp-cols'+(rp==='mes'?' many':'')+'">'+b.map((x,i)=>'<button class="rp-col" data-rgo="'+x.k+'" title="'+esc(x.lab+': '+mv(x.v))+'"><span class="c"><i style="height:'+(mx?Math.max(x.v?3:0,x.v/mx*100):0)+'%"></i></span><span class="l">'+(rp==='mes'&&!(i===0||(i+1)%5===0)?'&nbsp;':x.lab)+'</span></button>').join('')+'</div>';
+      const top=b.slice().sort((a,c)=>c.v-a.v)[0];
+      if(top&&top.v)h+='<p class="rp-fut">Dia mais forte: <b>'+esc(cap(longDate(top.k)))+'</b> ('+esc(mv(top.v))+').</p>';
+    }
+  }
+  const sv=groupBy(arr,x=>x.svc);
+  if(sv.length){const mx=sv[0].val||1;h+='<h2 class="grp">Por serviço</h2><div class="rp-tab">'+sv.map(g=>'<div class="rp-svc"><div class="t"><b>'+esc(g.k)+'</b><span>'+money(g.val)+'</span></div><div class="bar"><i style="width:'+(g.val/mx*100)+'%"></i></div><small>'+g.n+' '+(g.n===1?'vez':'vezes')+' · '+fmtH(g.min)+(g.n?' · média '+money(g.val/g.n):'')+'</small></div>').join('')+'</div>'}
+  const cl=groupBy(arr,x=>x.name).slice(0,rp==='dia'?20:8);
+  if(cl.length&&rp!=='dia')h+='<h2 class="grp">Clientes que mais vieram</h2><div class="rp-tab">'+cl.map(g=>'<div class="rp-li"><b>'+esc(g.k)+'</b><span>'+g.n+'× · '+money(g.val)+'</span></div>').join('')+'</div>';
+  if(rp==='dia'&&arr.length)h+='<h2 class="grp">Horários do dia</h2><div class="rp-tab">'+arr.map(x=>'<div class="rp-li"><b>'+esc(x.time+' '+x.name)+'</b><span>'+esc([x.svc,ST[x.status],x.price?'R$ '+x.price:''].filter(Boolean).join(' · '))+'</span></div>').join('')+'</div>';
+  if(!arr.length)h+='<p class="empty">Nenhum horário neste período.</p>';
+  h+='<div class="rp-act"><button data-rcopy>Copiar resumo</button><button data-rcsv>'+(AB||!inClaude?'Salvar planilha':'Copiar planilha')+'</button></div><p class="hint" style="text-align:center">Entram no relatório só os horários marcados como <b>Atendido</b>. Coloque o valor em cada horário para ver o faturamento.</p>';
+  return h;
+}
+function reportText(){
+  const r=rRange(),arr=rItems(),s=stats(arr);
+  const L=['Agenda Girassol'+(cfg.biz?' – '+cfg.biz:''),'Relatório: '+r.label,'','Faturamento: '+money(s.val),'Atendimentos feitos: '+s.n,'Horas trabalhadas: '+fmtH(s.min),'Valor médio: '+(s.n?money(s.val/s.n):'—'),'Faltas: '+s.falt];
+  if(s.fn)L.push('Ainda agendado: '+s.fn+(s.fval?' ('+money(s.fval)+')':''));
+  if(rp==='ano'){L.push('','Mês a mês:');buckets(arr,r).forEach(b=>{if(b.st.n)L.push(b.full+': '+b.st.n+' atend. · '+fmtH(b.st.min)+' · '+money(b.st.val))})}
+  const sv=groupBy(arr,x=>x.svc);if(sv.length){L.push('','Por serviço:');sv.forEach(g=>L.push(g.k+': '+g.n+'× · '+fmtH(g.min)+' · '+money(g.val)))}
+  return L.join('\n');
+}
+function reportCSV(){
+  const q=v=>{v=String(v==null?'':v);return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const rows=[['Data','Dia','Hora','Cliente','WhatsApp','Serviço','Duração (min)','Situação','Valor']];
+  rItems().forEach(x=>rows.push([x.date.split('-').reverse().join('/'),WD[pd(x.date).getDay()],x.time,x.name,x.phone?fmtPhone(x.phone):'',x.svc||'',x.dur||'',ST[x.status]||'',parseMoney(x.price)?fmtMoneyIn(parseMoney(x.price)):'']));
+  return '﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n');
+}
+async function markPastDone(){
+  const p=stats(rItems()).pend;
+  for(const x of p){const it=Object.assign({},x,{status:'feito',updated:Date.now()});await put(it,true)}
+  render();toast(p.length+(p.length===1?' horário marcado':' horários marcados')+' como atendido');
 }
 
 /* ---------- formulário ---------- */
@@ -615,7 +757,7 @@ $('#form').addEventListener('submit',e=>{
   if(miss.length){$(miss[0]).focus();toast('Preencha nome, data e hora');return}
   if($('#fPhone').value.trim()&&!validPhone(phone)){$('#fPhone').focus();toast('Confira o número: falta o DDD?');return}
   const old=editId&&items[editId];
-  const it={id:editId||uid(),name:name,phone:phone,date:date,time:time,svc:$('#fSvc').value.trim(),dur:+$('#fDur').value,status:$('#fStatus').value,price:$('#fPrice').value.trim(),note:$('#fNote').value.trim(),created:old?old.created:Date.now(),updated:Date.now()};
+  const it={id:editId||uid(),name:name,phone:phone,date:date,time:time,svc:$('#fSvc').value.trim(),dur:+$('#fDur').value,status:$('#fStatus').value,price:parseMoney($('#fPrice').value)?fmtMoneyIn(parseMoney($('#fPrice').value)):'',note:$('#fNote').value.trim(),created:old?old.created:Date.now(),updated:Date.now()};
   if(old&&old.ev)it.ev=old.ev;
   sel=date;if(tab==='cli')setTab('dia');
   put(it);hide('#ovForm');
@@ -627,6 +769,12 @@ $('#form').addEventListener('submit',e=>{
 });
 ['#fDate','#fTime','#fDur'].forEach(s=>$(s).addEventListener('change',checkClash));
 $('#fPhone').addEventListener('blur',()=>{const p=normPhone($('#fPhone').value);if(validPhone(p))$('#fPhone').value=fmtPhone(p)});
+$('#fSvc').addEventListener('change',()=>{
+  const v=$('#fSvc').value.trim().toLowerCase();if(!v||$('#fPrice').value)return;
+  const last=list().filter(x=>(x.svc||'').toLowerCase()===v&&x.price).sort((a,b)=>(b.updated||0)-(a.updated||0))[0];
+  if(last)$('#fPrice').value=last.price;
+  if(last&&last.dur)$('#fDur').value=String(last.dur);
+});
 $('#fName').addEventListener('change',()=>{
   const n=$('#fName').value.trim().toLowerCase(),c=clients().find(c=>c.name.toLowerCase()===n);
   if(c){if(!$('#fPhone').value&&c.phone)$('#fPhone').value=fmtPhone(c.phone);if(!$('#fSvc').value&&c.svc)$('#fSvc').value=c.svc}
@@ -721,6 +869,16 @@ document.addEventListener('click',e=>{
   if((b=t.closest('[data-st]'))){const it=Object.assign({},items[b.dataset.st]);it.status=it.status==='confirmado'?'feito':'confirmado';it.updated=Date.now();put(it);return}
   if((b=t.closest('[data-copy]'))){const it=items[b.dataset.copy];if(it)copy(fill(cfg.conf,it),'Mensagem copiada. Cole no WhatsApp.');return}
   if((b=t.closest('[data-again]'))){const c=clients().find(c=>c.key===b.dataset.again);if(c)openForm(null,{name:c.name,phone:c.phone,svc:c.svc||'',dur:c.dur||cfg.dur,date:sel<today()?today():sel});return}
+  if((b=t.closest('[data-rp]'))){rp=b.dataset.rp;render();return}
+  if((b=t.closest('[data-rs]'))){shiftR(+b.dataset.rs);return}
+  if((b=t.closest('[data-rm]'))){rm=b.dataset.rm;render();return}
+  if((b=t.closest('[data-rgo]'))){const k=b.dataset.rgo;ra=k;rp=rp==='ano'?'mes':'dia';render();return}
+  if(t.closest('[data-rdone]')){markPastDone();return}
+  if(t.closest('[data-rcopy]')){copy(reportText(),'Resumo copiado');return}
+  if(t.closest('[data-rcsv]')){const name='agenda-girassol-'+rRange().label.toLowerCase().replace(/[^a-z0-9à-ú]+/g,'-').replace(/^-|-$/g,'')+'.csv',data=reportCSV();
+    if(AB){try{AB.saveFile(name,data);return}catch(e){}}
+    if(!inClaude){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Planilha salva em Downloads');return}catch(e){}}
+    copy(data.slice(1),'Planilha copiada. Cole no Excel ou no Google Planilhas.');return}
   if(t.id==='copyDay'){const day=list().filter(x=>x.date===sel).sort(byTime);copy(cap(longDate(sel))+'\n'+day.map(x=>x.time+' – '+x.name+(x.svc?' ('+x.svc+')':'')+(x.status==='confirmado'?' ✓':'')).join('\n'),'Agenda do dia copiada')}
 });
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;render()}});

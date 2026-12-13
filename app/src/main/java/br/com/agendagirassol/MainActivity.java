@@ -226,9 +226,9 @@ public class MainActivity extends Activity {
                 try (OutputStream out = getContentResolver().openOutputStream(data.getData())) {
                     if (out == null) throw new IllegalStateException();
                     out.write(pendingSave.getBytes(StandardCharsets.UTF_8));
-                    toast("Backup salvo.");
+                    toast("Arquivo salvo.");
                 } catch (Exception e) {
-                    toast("Não deu para salvar o backup.");
+                    toast("Não deu para salvar o arquivo.");
                 }
             }
             pendingSave = null;
@@ -297,7 +297,7 @@ public class MainActivity extends Activity {
                 pendingSave = content;
                 Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
-                i.setType("application/json");
+                i.setType(name != null && name.endsWith(".csv") ? "text/csv" : "application/json");
                 i.putExtra(Intent.EXTRA_TITLE, name);
                 try {
                     startActivityForResult(i, REQ_SAVE);

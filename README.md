@@ -128,6 +128,6 @@ O APK sai em `app/build/outputs/apk/release/`.
 ## Autor
 
 Feito por **[RichWrobel](https://github.com/RichWrobel)** como projeto pessoal.
-Desenvolvido com o apoio do Claude, assistente de IA da Anthropic.
+
 
 Ainda sem licença de uso definida.

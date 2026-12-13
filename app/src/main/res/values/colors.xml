@@ -1,0 +1,6 @@
+<resources>
+    <color name="sun">#FFD43B</color>
+    <color name="leaf">#3D7A2F</color>
+    <color name="bg">#FFFFFF</color>
+    <color name="bg_night">#15100A</color>
+</resources>

@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffd43b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Agenda Girassol</title>
+<meta name="claude:search" content="Agenda Girassol: agenda para celular para marcar horários de clientes, com visual de girassol em amarelo e marrom. Você cola o que copiou de uma conversa do WhatsApp e o app separa nome, telefone, dia e hora; depois envia a confirmação ou o lembrete pelo WhatsApp com um toque. Tem faixa de dias, lista do dia, próximos horários, lista de clientes, aviso de horários que se chocam e backup. Também chamada de agenda de atendimentos ou caderno de marcações.">
+<style>
+@font-face{font-family:"Nunito";font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/nunito.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#fff;--ink:#2b1a0c;--mute:#7a6650;--line:#efe5cf;--card:#fdf8ea;--soft:#fff2bf;--sun:#ffd43b;--petal:#ffb703;--petal2:#f48c06;--seed:#3b2412;--warn:#c2410c;--wa:#1d9a52;--sel:#3b2412;--selfg:#ffd43b;--h:"Nunito",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#15100a;--ink:#fbf1dc;--mute:#b6a68c;--line:#33291b;--card:#201910;--soft:#3a2d10;--warn:#ff8f5a;--sel:#ffd43b;--selfg:#3b2412}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#15100a;--ink:#fbf1dc;--mute:#b6a68c;--line:#33291b;--card:#201910;--soft:#3a2d10;--warn:#ff8f5a;--sel:#ffd43b;--selfg:#3b2412}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:12px}
+:focus-visible{outline:3px solid var(--petal2);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="sf" viewBox="0 0 200 200"><path fill="#f48c06" d="M128.8,101.0Q170.1,92.4 194.2,118.7Q161.8,133.8 127.0,110.0ZM126.2,112.0Q167.6,119.8 179.8,153.3Q144.2,154.9 121.1,119.6ZM119.6,121.1Q154.9,144.2 153.3,179.8Q119.8,167.6 112.0,126.2ZM110.0,127.0Q133.8,161.8 118.7,194.2Q92.4,170.1 101.0,128.8ZM99.0,128.8Q107.6,170.1 81.3,194.2Q66.2,161.8 90.0,127.0ZM88.0,126.2Q80.2,167.6 46.7,179.8Q45.1,144.2 80.4,121.1ZM78.9,119.6Q55.8,154.9 20.2,153.3Q32.4,119.8 73.8,112.0ZM73.0,110.0Q38.2,133.8 5.8,118.7Q29.9,92.4 71.2,101.0ZM71.2,99.0Q29.9,107.6 5.8,81.3Q38.2,66.2 73.0,90.0ZM73.8,88.0Q32.4,80.2 20.2,46.7Q55.8,45.1 78.9,80.4ZM80.4,78.9Q45.1,55.8 46.7,20.2Q80.2,32.4 88.0,73.8ZM90.0,73.0Q66.2,38.2 81.3,5.8Q107.6,29.9 99.0,71.2ZM101.0,71.2Q92.4,29.9 118.7,5.8Q133.8,38.2 110.0,73.0ZM112.0,73.8Q119.8,32.4 153.3,20.2Q154.9,55.8 119.6,78.9ZM121.1,80.4Q144.2,45.1 179.8,46.7Q167.6,80.2 126.2,88.0ZM127.0,90.0Q161.8,66.2 194.2,81.3Q170.1,107.6 128.8,99.0Z"/><path fill="#ffb703" d="M128.4,95.1Q160.0,79.9 184.5,100.0Q160.0,120.1 128.4,104.9ZM128.1,106.4Q163.2,104.4 178.0,132.3Q147.8,141.5 124.4,115.4ZM123.5,116.6Q156.7,128.2 159.7,159.7Q128.2,156.7 116.6,123.5ZM115.4,124.4Q141.5,147.8 132.3,178.0Q104.4,163.2 106.4,128.1ZM104.9,128.4Q120.1,160.0 100.0,184.5Q79.9,160.0 95.1,128.4ZM93.6,128.1Q95.6,163.2 67.7,178.0Q58.5,147.8 84.6,124.4ZM83.4,123.5Q71.8,156.7 40.3,159.7Q43.3,128.2 76.5,116.6ZM75.6,115.4Q52.2,141.5 22.0,132.3Q36.8,104.4 71.9,106.4ZM71.6,104.9Q40.0,120.1 15.5,100.0Q40.0,79.9 71.6,95.1ZM71.9,93.6Q36.8,95.6 22.0,67.7Q52.2,58.5 75.6,84.6ZM76.5,83.4Q43.3,71.8 40.3,40.3Q71.8,43.3 83.4,76.5ZM84.6,75.6Q58.5,52.2 67.7,22.0Q95.6,36.8 93.6,71.9ZM95.1,71.6Q79.9,40.0 100.0,15.5Q120.1,40.0 104.9,71.6ZM106.4,71.9Q104.4,36.8 132.3,22.0Q141.5,52.2 115.4,75.6ZM116.6,76.5Q128.2,43.3 159.7,40.3Q156.7,71.8 123.5,83.4ZM124.4,84.6Q147.8,58.5 178.0,67.7Q163.2,95.6 128.1,93.6Z"/><path fill="#3b2412" d="M61.6,100.0a38.400000000000006,38.400000000000006 0 1,0 76.80000000000001,0a38.400000000000006,38.400000000000006 0 1,0 -76.80000000000001,0Z"/><path fill="#6b3f1d" d="M67.4,100.0a32.64,32.64 0 1,0 65.28,0a32.64,32.64 0 1,0 -65.28,0Z"/><path fill="#a8692e" d="M95.6,102.4a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM98.7,95.0a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM102.0,104.9a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM91.3,98.8a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM105.0,95.7a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM96.0,108.4a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM93.9,91.6a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM107.7,103.5a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM88.4,104.1a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM103.0,89.8a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM101.8,111.3a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM87.6,93.8a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM110.8,97.2a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM90.6,110.9a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM96.5,86.3a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM109.2,109.2a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM83.6,100.6a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM109.0,89.4a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM97.6,115.5a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM88.1,87.8a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM114.4,102.2a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM84.6,109.5a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM102.0,83.4a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM106.9,115.1a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM81.3,94.6a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM114.7,92.4a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM91.1,117.0a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM91.9,82.3a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM115.2,108.9a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM79.4,105.0a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM109.0,83.3a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM101.7,119.8a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM82.1,87.5a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM118.9,98.3a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM84.0,115.4a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM98.4,78.7a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM112.8,116.0a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM76.4,98.0a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM116.0,86.6a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM94.2,122.1a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM86.1,80.7a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM120.5,106.1a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM77.5,110.6a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM106.5,77.9a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM107.3,122.1a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM76.5,89.7a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM121.6,92.8a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM85.8,121.3a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM93.0,75.7a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM118.8,114.6a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM73.1,103.1a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM114.9,80.5a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM99.2,125.9a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM79.9,81.4a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM124.6,101.3a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM77.8,117.0a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM102.0,73.4a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM113.6,122.3a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM71.6,93.9a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM122.2,86.4a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM89.7,126.4a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM86.6,74.5a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM124.3,111.0a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM71.4,109.5a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM111.7,74.7a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM105.5,128.0a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM73.9,84.1a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM127.2,95.2a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0ZM80.1,123.3a1.7279999999999998,1.7279999999999998 0 1,0 3.4559999999999995,0a1.7279999999999998,1.7279999999999998 0 1,0 -3.4559999999999995,0Z"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></symbol>
+</defs></svg>
+
+<style>
+.top{background:var(--sun);color:var(--seed);padding-top:env(safe-area-inset-top);position:relative;overflow:hidden}
+.top .big{position:absolute;width:250px;height:250px;right:-70px;top:-40px;pointer-events:none}
+.top .big2{position:absolute;width:110px;height:110px;right:150px;bottom:-62px;pointer-events:none;opacity:.9}
+.bar,.hero{position:relative}
+.bar{display:flex;align-items:center;gap:8px;padding-top:10px}
+.brand{font:900 22px/1.1 var(--h);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.75);white-space:nowrap}
+.ib{width:44px;display:grid;place-items:center;border-radius:50%}
+.top .ib{background:rgba(255,255,255,.75)}
+.ib svg{width:22px;height:22px}
+.hero{padding:16px 0 22px;max-width:calc(100% - 140px)}
+.hero h1{font:900 clamp(36px,10vw,52px)/1.02 var(--h);margin:0}
+.hero p{margin:6px 0 0;font-size:16px;font-weight:600}
+.hero b{font-weight:900}
+@media(min-width:600px){.hero{max-width:none}.top .big{width:300px;height:300px;right:-40px;top:-60px}}
+</style>
+<header class="top">
+  <svg class="big" aria-hidden="true"><use href="#sf"/></svg>
+  <svg class="big2" aria-hidden="true"><use href="#sf"/></svg>
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand" id="bizName">Agenda Girassol</div>
+      <span class="chip" id="sync">Carregando…</span>
+      <button class="ib" id="btnCfg" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+    <div class="hero">
+      <h1 id="dayTitle">Hoje</h1>
+      <p id="daySum"></p>
+    </div>
+  </div>
+</header>
+
+<style>
+.strip{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.srow{display:flex;align-items:center;gap:4px;padding:8px 0}
+.days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1;padding:2px}
+.days::-webkit-scrollbar{display:none}
+.d{flex:none;scroll-snap-align:center;width:54px;padding:6px 0 8px;border-radius:16px;display:grid;justify-items:center;background:var(--card);position:relative}
+.d small{font-size:13px;color:var(--mute);font-weight:700}
+.d strong{font:900 22px/1.15 var(--h)}
+.d i{position:absolute;bottom:5px;width:6px;height:6px;border-radius:50%;background:var(--petal2)}
+.d.today small{color:var(--petal2)}
+.d.on{background:var(--sel);color:var(--selfg)}
+.d.on small{color:inherit}
+.d.on i{background:var(--selfg)}
+.nav{width:36px;flex:none;color:var(--mute);font-size:24px}
+@media(max-width:600px){.nav{display:none}}
+.pick{position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--card)}
+.pick input{position:absolute;inset:0;opacity:0;width:100%}
+.pick svg{width:22px;height:22px}
+.tabs{display:flex;gap:4px;padding-bottom:8px}
+.tabs button{flex:1;min-height:40px;border-radius:12px;font-weight:800;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--soft);color:var(--ink)}
+</style>
+<nav class="strip" aria-label="Dias">
+  <div class="wrap">
+    <div class="srow">
+      <button class="nav" id="prev" aria-label="Dias anteriores">‹</button>
+      <div class="days" id="days"></div>
+      <button class="nav" id="next" aria-label="Próximos dias">›</button>
+      <label class="pick" aria-label="Escolher data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><input type="date" id="jump"></label>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-t="dia" aria-selected="true">Dia</button>
+      <button role="tab" data-t="prox" aria-selected="false">Próximos</button>
+      <button role="tab" data-t="cli" aria-selected="false">Clientes</button>
+    </div>
+  </div>
+</nav>
+
+<style>
+main{padding-top:10px}
+.search{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--card);font-size:16px;margin-bottom:12px}
+.grp{font:900 20px/1.2 var(--h);margin:18px 0 6px}
+.ap{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ap .t{font:900 22px/1 var(--h);padding-top:3px}
+.ap .t small{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-top:4px}
+.ap .n{font-weight:800;font-size:17px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;text-align:left;padding:0;min-height:0}
+.ap .meta{color:var(--mute);font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+.ap.done .n span:first-child{text-decoration:line-through;opacity:.6}
+.ap.ext{opacity:.85}
+.ap.ext .t{color:var(--mute)}
+.st{font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--card);color:var(--mute);border:1px solid var(--line)}
+.st.confirmado{background:rgba(29,154,82,.14);color:#15803d;border-color:transparent}
+.st.faltou{background:var(--soft);color:var(--warn);border-color:transparent}
+.st.cal{background:var(--soft);color:var(--ink);border-color:transparent}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.acts a,.acts button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:12px;font-size:14px;font-weight:800;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line)}
+.acts .wa{background:var(--wa);color:#fff;border-color:var(--wa)}
+.acts svg{width:17px;height:17px}
+.clash{color:var(--warn);font-size:13px;font-weight:800}
+.empty{padding:22px 0;text-align:center;color:var(--mute)}
+.empty .ill{width:92px;height:92px;display:block;margin:0 auto 6px}
+.empty h2{font:900 24px/1.15 var(--h);color:var(--ink);margin:0 0 4px}
+.how{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;text-align:left}
+.how li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;background:var(--card);border-radius:16px;padding:12px}
+.how b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--sun);color:var(--seed);font:900 18px var(--h)}
+.how p{margin:0;color:var(--ink);font-size:15px}
+.how span{color:var(--mute);font-size:14px}
+.cl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.av{width:44px;height:44px;border-radius:50%;background:var(--sun);color:var(--seed);display:grid;place-items:center;font:900 19px var(--h)}
+.copyday{margin-top:16px;width:100%;border:1px dashed var(--line);color:var(--mute);font-weight:800}
+.calnote{margin:14px 0 0;padding:12px;border-radius:14px;background:var(--card);font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.calnote button{flex:none;background:var(--sun);color:var(--seed);font-weight:800;padding:0 14px}
+</style>
+<main class="wrap" id="main" aria-live="polite"></main>
+
+<style>
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:8;background:var(--sel);color:var(--selfg);font-weight:900;font-size:17px;padding:0 22px 0 16px;height:58px;border-radius:29px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(59,36,18,.3)}
+.fab svg{width:26px;height:26px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));z-index:30;background:var(--ink);color:var(--bg);padding:10px 8px 10px 16px;border-radius:14px;display:flex;align-items:center;gap:8px;max-width:calc(100% - 32px);font-size:15px;font-weight:600}
+.toast button{color:var(--sun);font-weight:900;padding:0 12px;min-height:36px}
+</style>
+<button class="fab" id="fab"><svg aria-hidden="true"><use href="#sf"/></svg>Agendar</button>
+<div class="toast hide" id="toast" role="status"><span id="toastMsg"></span><button id="toastBtn" class="hide">Desfazer</button></div>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:94vh;max-height:94dvh;overflow:auto;border-radius:24px 24px 0 0;padding:8px 18px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:24px}}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 10px}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sh h2{font:900 26px/1.1 var(--h);margin:0;flex:1}
+.wa-box{background:var(--soft);border-radius:18px;padding:14px;margin-bottom:16px}
+.wa-box h3{margin:0 0 4px;font-size:16px;font-weight:900;display:flex;align-items:center;gap:8px}
+.wa-box h3 svg{width:20px;height:20px;color:var(--wa)}
+.wa-box p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.wa-box textarea{width:100%;min-height:76px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:16px;resize:vertical}
+.wa-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.wa-row button,.wa-row label{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-weight:800;font-size:14px;cursor:pointer;padding:0 10px;text-align:center}
+.wa-row input{display:none}
+.found{margin-top:10px;font-size:14px;padding:10px 12px;border-radius:12px;background:var(--bg);border-left:4px solid var(--wa)}
+.found.bad{border-color:var(--warn)}
+.f{display:grid;gap:4px;margin-bottom:12px}
+.f label{font-size:14px;font-weight:800}
+.f input,.f select,.f textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);font-size:16px}
+.f textarea{padding:10px 12px;min-height:80px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.hint{font-size:13px;color:var(--mute)}
+.ftr{display:flex;gap:10px;margin-top:6px}
+.ftr button{flex:1;font-weight:900;font-size:16px;min-height:52px}
+.pri{background:var(--sun);color:var(--seed)}
+.sec{background:var(--card);border:1px solid var(--line)}
+.del{color:var(--warn);flex:0 0 auto!important;padding:0 14px}
+.after{background:var(--soft);border-radius:18px;padding:14px;margin-top:4px}
+.after p{margin:0 0 10px;font-weight:600}
+.box{background:var(--card);border-radius:18px;padding:14px;margin:4px 0 14px}
+.box h3{margin:0 0 4px;font-size:17px;font-weight:900}
+.box p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.box .row{display:flex;flex-wrap:wrap;gap:8px}
+.box .row button,.box .row label{flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-weight:800;font-size:14px;cursor:pointer;padding:0 10px;text-align:center}
+.box .row .pri{background:var(--sun);border-color:var(--sun)}
+.box .row input{display:none}
+.box .f input,.box .f select{background:var(--bg)}
+</style>
+<div class="ov hide" id="ovForm" role="dialog" aria-modal="true" aria-labelledby="fTitle">
+  <form class="sheet" id="form" novalidate>
+    <div class="grab"></div>
+    <div class="sh"><h2 id="fTitle">Novo agendamento</h2><button type="button" class="ib" data-close aria-label="Fechar">✕</button></div>
+
+    <section class="wa-box" id="waBox">
+      <h3><svg aria-hidden="true"><use href="#wa"/></svg>Trazer do WhatsApp</h3>
+      <p id="waHelp">Cole o que você copiou da conversa (mensagens, o número ou o contato). O app separa nome, telefone e, se a pessoa pediu, o dia e a hora.</p>
+      <textarea id="paste" placeholder="Ex.: [12/12/2026 19:40] Ana Souza: Oi! Tem horário amanhã às 15h?" aria-label="Texto copiado do WhatsApp"></textarea>
+      <div class="wa-row">
+        <button type="button" id="btnContacts" class="hide">Escolher dos contatos</button>
+        <label>Abrir contato ou conversa (.vcf / .txt)<input type="file" id="file" accept=".vcf,.txt,text/vcard,text/x-vcard,text/plain"></label>
+      </div>
+      <div id="found" class="found hide"></div>
+    </section>
+
+    <div class="f"><label for="fName">Nome do cliente</label><input id="fName" list="cliList" autocomplete="off" required placeholder="Nome como está no WhatsApp"></div>
+    <datalist id="cliList"></datalist>
+    <div class="f"><label for="fPhone">WhatsApp</label><input id="fPhone" type="tel" inputmode="tel" placeholder="(11) 98765-4321"><span class="hint">Com DDD. O código do Brasil (55) entra sozinho.</span></div>
+    <div class="two">
+      <div class="f"><label for="fDate">Data</label><input id="fDate" type="date" required></div>
+      <div class="f"><label for="fTime">Hora</label><input id="fTime" type="time" required step="300"></div>
+    </div>
+    <div class="two">
+      <div class="f"><label for="fSvc">Serviço</label><input id="fSvc" list="svcList" placeholder="Ex.: Corte"></div>
+      <div class="f"><label for="fDur">Duração</label><select id="fDur"><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 h</option><option value="90">1 h 30</option><option value="120">2 h</option><option value="180">3 h</option></select></div>
+    </div>
+    <datalist id="svcList"></datalist>
+    <div class="two">
+      <div class="f"><label for="fStatus">Situação</label><select id="fStatus"><option value="marcado">Marcado</option><option value="confirmado">Confirmado</option><option value="feito">Atendido</option><option value="faltou">Faltou</option></select></div>
+      <div class="f"><label for="fPrice">Valor (opcional)</label><input id="fPrice" inputmode="decimal" placeholder="R$ 0,00"></div>
+    </div>
+    <div class="f"><label for="fNote">Observações</label><textarea id="fNote" placeholder="Algo para lembrar"></textarea></div>
+    <p class="clash hide" id="clash"></p>
+    <div class="ftr">
+      <button type="button" class="del hide" id="btnDel">Excluir</button>
+      <button type="button" class="sec" data-close>Cancelar</button>
+      <button type="submit" class="pri">Salvar</button>
+    </div>
+  </form>
+</div>
+
+<div class="ov hide" id="ovAfter" role="dialog" aria-modal="true" aria-labelledby="aTitle">
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="sh"><h2 id="aTitle">Agendado</h2><button type="button" class="ib" data-close aria-label="Fechar">✕</button></div>
+    <div class="after">
+      <p id="aText"></p>
+      <div class="acts" id="aActs"></div>
+    </div>
+  </div>
+</div>
+
+<div class="ov hide" id="ovCfg" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <form class="sheet" id="cfgForm">
+    <div class="grab"></div>
+    <div class="sh"><h2 id="cTitle">Ajustes</h2><button type="button" class="ib" data-close aria-label="Fechar">✕</button></div>
+
+    <section class="box" id="calBox">
+      <h3>Agenda do celular</h3>
+      <p id="calTxt"></p>
+      <div id="calOn" class="hide">
+        <div class="f"><label for="cCal">Calendário onde salvar</label><select id="cCal"></select></div>
+        <div class="f"><label for="cRem">Aviso antes do horário</label><select id="cRem"><option value="-1">Sem aviso</option><option value="15">15 min antes</option><option value="30">30 min antes</option><option value="60">1 hora antes</option><option value="120">2 horas antes</option><option value="1440">1 dia antes</option></select></div>
+      </div>
+      <div class="row"><button type="button" class="pri" id="btnCal">Conectar à agenda do celular</button><button type="button" id="btnCalOff" class="hide">Desconectar</button></div>
+    </section>
+
+    <div class="f"><label for="cBiz">Nome do seu negócio</label><input id="cBiz" placeholder="Ex.: Studio Bela"></div>
+    <div class="f"><label for="cConf">Mensagem de confirmação</label><textarea id="cConf" rows="4"></textarea></div>
+    <div class="f"><label for="cLemb">Mensagem de lembrete</label><textarea id="cLemb" rows="4"></textarea><span class="hint">Use {nome}, {dia}, {hora}, {servico} e {negocio}. Eles são trocados pelos dados de cada cliente.</span></div>
+    <div class="two">
+      <div class="f"><label for="cDur">Duração padrão</label><select id="cDur"><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 h</option><option value="90">1 h 30</option><option value="120">2 h</option></select></div>
+      <div class="f"><label for="cDDD">Seu DDD</label><input id="cDDD" inputmode="numeric" maxlength="2" placeholder="11"><span class="hint">Para números sem DDD</span></div>
+    </div>
+
+    <section class="box">
+      <h3>Backup</h3>
+      <p id="bkTxt">Guarde uma cópia dos seus agendamentos. Serve também para passar tudo para outro celular.</p>
+      <div class="row"><button type="button" id="btnBackup">Salvar backup</button><label>Restaurar backup<input type="file" id="restore" accept=".json,application/json,text/plain"></label></div>
+    </section>
+
+    <div class="ftr"><button type="button" class="sec" data-close>Cancelar</button><button type="submit" class="pri">Salvar ajustes</button></div>
+  </form>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const WD=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const WDS=['dom','seg','ter','qua','qui','sex','sáb'];
+const MO=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const today=()=>ymd(new Date());
+const dayName=s=>{const w=pd(s).getDay();return WD[w]+(w>0&&w<6?'-feira':'')};
+const longDate=s=>{const d=pd(s);return dayName(s)+', '+d.getDate()+' de '+MO[d.getMonth()]};
+const shortDate=s=>{const d=pd(s);return WD[d.getDay()]+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1)};
+const rel=s=>{if(s===today())return'Hoje';if(s===ymd(add(new Date(),1)))return'Amanhã';if(s===ymd(add(new Date(),-1)))return'Ontem';return cap(longDate(s))};
+const uid=()=>'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const LS={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const AB=window.AndroidBridge||null;
+const inClaude=typeof claude!=='undefined'&&!!claude.use;
+
+const DEF={biz:'',dur:60,ddd:'',cal:null,rem:60,
+ conf:'Olá, {nome}! Seu horário está confirmado para {dia} às {hora}{servico}. Qualquer mudança, é só me avisar por aqui. {negocio}',
+ lemb:'Oi, {nome}! Passando para lembrar do seu horário {dia} às {hora}{servico}. Posso confirmar? {negocio}'};
+let cfg=Object.assign({},DEF,LS.get('ag.cfg',{}));
+let items=LS.get('ag.items',{});
+let sel=today(),tab='dia',q='',editId=null;
+let db=null,base='',online=false,firstServer=false;
+
+/* ---------- telefone ---------- */
+function normPhone(s){
+  let d=String(s||'').replace(/\D/g,'');
+  if(!d)return'';
+  if(d.startsWith('00'))d=d.slice(2);
+  if(d.startsWith('0')&&(d.length===11||d.length===12))d=d.slice(1);
+  if((d.length===8||d.length===9)&&cfg.ddd)d=cfg.ddd+d;
+  if(d.length===10||d.length===11)d='55'+d;
+  return d;
+}
+function fmtPhone(d){
+  if(!d)return'';
+  if(d.startsWith('55')&&(d.length===12||d.length===13)){const a=d.slice(2,4),r=d.slice(4);return'('+a+') '+r.slice(0,r.length-4)+'-'+r.slice(-4)}
+  return'+'+d;
+}
+const validPhone=d=>d.length>=10&&d.length<=15;
+
+/* ---------- mensagens ---------- */
+function fill(tpl,it){
+  const d=it.date===today()?'hoje':it.date===ymd(add(new Date(),1))?'amanhã':longDate(it.date);
+  return tpl.split('{nome}').join((it.name||'').split(' ')[0]).split('{dia}').join(d).split('{hora}').join(it.time.replace(':','h').replace('h00','h'))
+    .split('{servico}').join(it.svc?' ('+it.svc+')':'').split('{negocio}').join(cfg.biz?'– '+cfg.biz:'').replace(/\s+$/,'').replace(/ {2,}/g,' ');
+}
+const waUrl=(p,t)=>'https://wa.me/'+p+(t?'?text='+encodeURIComponent(t):'');
+const WA='<svg aria-hidden="true"><use href="#wa"/></svg>';
+const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const endT=it=>{const m=toMin(it.time)+(+it.dur||60);return pad(Math.floor(m/60)%24)+':'+pad(m%60)};
+const startMs=it=>{const d=pd(it.date),[h,m]=it.time.split(':').map(Number);d.setHours(h,m,0,0);return d.getTime()};
+function gcalUrl(it){
+  const f=ms=>{const d=new Date(ms);return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00'};
+  const s=startMs(it),e=s+(+it.dur||60)*60000;
+  let tz='America/Sao_Paulo';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(x){}
+  return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(evTitle(it))+'&dates='+f(s)+'/'+f(e)+'&ctz='+encodeURIComponent(tz)+'&details='+encodeURIComponent(evDesc(it));
+}
+const evTitle=it=>it.name+(it.svc?' – '+it.svc:'');
+const evDesc=it=>[it.phone?'WhatsApp: '+fmtPhone(it.phone)+' – https://wa.me/'+it.phone:'',it.price?'Valor: R$ '+it.price:'',it.note,'Agenda Girassol'].filter(Boolean).join('\n');
+
+/* ---------- leitura do que vem do WhatsApp ---------- */
+const HEAD=/^‎?\[?(\d{1,2}\/\d{1,2}\/\d{2,4}),?\s+(\d{1,2}:\d{2})(?::\d{2})?\]?\s*(?:-\s*)?([^:\n]{1,60}?):\s?(.*)$/;
+const ME=/^(você|voce|you|eu)$/i;
+function parseVcf(t){
+  const out=[];
+  t.split(/BEGIN:VCARD/i).slice(1).forEach(card=>{
+    const fn=(card.match(/^FN[^:]*:(.+)$/mi)||[])[1];
+    const n=(card.match(/^N[;:][^:]*:?(.+)$/mi)||[])[1];
+    const wa=(card.match(/waid=(\d+)/i)||[])[1];
+    const tel=(card.match(/^(?:item\d+\.)?TEL[^:]*:(.+)$/mi)||[])[1];
+    const name=(fn||(n?n.split(';').filter(Boolean).reverse().join(' '):'')).trim().replace(/\\,/g,',');
+    out.push({name:name,phone:normPhone(wa||tel||'')});
+  });
+  return out;
+}
+function findWhen(body){
+  const now=new Date();let date=null,time=null,m;const s=body.toLowerCase();
+  if(/depois de amanh[ãa]/.test(s))date=add(now,2);
+  else if(/amanh[ãa]/.test(s))date=add(now,1);
+  else if(/\bhoje\b/.test(s))date=now;
+  if((m=s.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/))){
+    let y=m[3]?+m[3]:now.getFullYear();if(y<100)y+=2000;
+    let d=new Date(y,+m[2]-1,+m[1]);
+    if(!m[3]&&ymd(d)<ymd(now))d=new Date(y+1,+m[2]-1,+m[1]);
+    if(+m[2]<=12&&+m[1]<=31)date=d;
+  }else if((m=s.match(/\bdia\s+(\d{1,2})\b/))){
+    let d=new Date(now.getFullYear(),now.getMonth(),+m[1]);
+    if(ymd(d)<ymd(now))d=new Date(now.getFullYear(),now.getMonth()+1,+m[1]);
+    date=d;
+  }else if(!date){
+    [/\bdomingo/,/\bsegunda/,/\bter[çc]a/,/\bquarta/,/\bquinta/,/\bsexta/,/\bs[áa]bado/].forEach((r,i)=>{if(!date&&r.test(s)){const k=(i-now.getDay()+7)%7||7;date=add(now,k)}});
+  }
+  const re=/\b(\d{1,2})\s*(?:h|:|horas?\b)\s*(\d{2})?/g;let t;
+  while((t=re.exec(s))){
+    let h=+t[1];const mi=t[2]?+t[2]:0;
+    if(/tarde|noite/.test(s.slice(t.index,t.index+25))&&h<12)h+=12;
+    if(h<24&&mi<60){time=pad(h)+':'+pad(mi);break}
+  }
+  if(!time&&(m=s.match(/(?:^|\s)[àa]s\s+(\d{1,2})\b(?:\s+da\s+(manh[ãa]|tarde|noite))?/))){
+    let h=+m[1];if(m[2]&&!/manh/.test(m[2])&&h<12)h+=12;if(h<24)time=pad(h)+':00';
+  }
+  return{date:date?ymd(date):null,time:time};
+}
+function parseText(t){
+  t=String(t||'').replace(/\r/g,'').trim();
+  if(!t)return null;
+  if(/BEGIN:VCARD/i.test(t)){const c=parseVcf(t);return c.length?Object.assign(c[0],{many:c.length}):null}
+  let name='',phone='',body=[];
+  const lines=t.split('\n');
+  const heads=lines.map(l=>l.match(HEAD));
+  const conv=heads.some(Boolean);
+  if(conv){
+    const senders={};
+    heads.forEach((h,i)=>{if(h){const who=h[3].trim();if(!ME.test(who))senders[who]=(senders[who]||0)+1;body.push(h[4])}else body.push(lines[i])});
+    const who=Object.keys(senders).sort((a,b)=>senders[b]-senders[a])[0]||'';
+    if(/^\+?[\d\s().-]{8,}$/.test(who))phone=normPhone(who);else name=who.replace(/^~\s?/,'');
+    body=body.slice(-40).join('\n');
+  }else body=t;
+  const wa=body.match(/wa\.me\/(\d{8,15})/)||body.match(/phone=(\d{8,15})/);
+  if(!phone&&wa)phone=normPhone(wa[1]);
+  if(!phone){const pm=body.match(/(?:\+?\d{1,3}[\s.-]?)?\(?\d{2}\)?[\s.-]?9?\d{4}[\s.-]?\d{4}/);if(pm)phone=normPhone(pm[0])}
+  if(!name&&!conv){
+    const first=lines.find(l=>/[A-Za-zÀ-ú]{2}/.test(l)&&!/\d{4}/.test(l)&&l.length<45&&!/wa\.me|http/.test(l));
+    if(first&&lines.length<=3&&!/[?!]/.test(first)&&first.split(/\s+/).length<=5&&(phone||/^(\p{Lu}[\p{L}'.]*\s?)+$/u.test(first.trim())))name=first.replace(/[:\-–]+\s*$/,'').trim();
+  }
+  const w=conv||lines.length>1||!phone?findWhen(body):{date:null,time:null};
+  return{name:name,phone:phone,date:w.date,time:w.time};
+}
+function applyFound(r){
+  const box=$('#found');box.classList.remove('hide','bad');
+  if(!r||(!r.name&&!r.phone&&!r.date&&!r.time)){box.classList.add('bad');box.textContent='Não encontrei nome nem telefone nesse texto. Tente copiar o número a partir do perfil do contato.';return}
+  if(r.name)$('#fName').value=r.name;
+  if(r.phone)$('#fPhone').value=fmtPhone(r.phone);
+  if(r.date)$('#fDate').value=r.date;
+  if(r.time)$('#fTime').value=r.time;
+  const bits=[];
+  if(r.name)bits.push('nome: '+r.name);
+  if(r.phone)bits.push('telefone: '+fmtPhone(r.phone));
+  if(r.date)bits.push('dia: '+shortDate(r.date));
+  if(r.time)bits.push('hora: '+r.time);
+  box.textContent='Encontrado — '+bits.join(' · ')+(r.many>1?' (primeiro de '+r.many+' contatos)':'')+'. Confira antes de salvar.';
+  if(!r.phone){box.classList.add('bad');box.textContent+=' Falta o telefone.'}
+  checkClash();
+}
+
+/* ---------- agenda do celular (só no app Android) ---------- */
+const calOn=()=>!!(AB&&cfg.cal&&cfg.cal.id);
+let extCache={};
+function calSync(it){
+  if(!calOn())return;
+  try{
+    const ev=AB.upsertEvent(JSON.stringify({calId:String(cfg.cal.id),evId:it.ev||'',title:evTitle(it),desc:evDesc(it),start:startMs(it),end:startMs(it)+(+it.dur||60)*60000,remind:+cfg.rem}));
+    if(ev&&ev!==it.ev){it.ev=ev;items[it.id]=it;saveLocal()}
+  }catch(e){}
+  extCache={};
+}
+function calDel(it){if(AB&&it.ev){try{AB.deleteEvent(String(it.ev))}catch(e){}extCache={}}}
+function extEvents(date){
+  if(!calOn())return[];
+  if(extCache[date])return extCache[date];
+  let r=[];
+  try{
+    const s=pd(date).getTime(),e=add(pd(date),1).getTime();
+    const mine={};list().forEach(x=>{if(x.ev)mine[x.ev]=1});
+    r=JSON.parse(AB.getEvents(s,e)||'[]').filter(x=>!mine[String(x.evId)]&&(!x.allDay||new Date(x.begin).toISOString().slice(0,10)===date)).map(x=>{
+      const b=new Date(x.begin),en=new Date(x.end);
+      return{title:x.title||'(sem título)',allDay:!!x.allDay,time:x.allDay?'':pad(b.getHours())+':'+pad(b.getMinutes()),end:x.allDay?'':pad(en.getHours())+':'+pad(en.getMinutes()),dur:Math.max(5,Math.round((x.end-x.begin)/60000)),cal:x.cal||''};
+    });
+  }catch(e){r=[]}
+  extCache[date]=r;return r;
+}
+window.onCalendarPerm=function(ok){
+  if(!ok){toast('Sem permissão para a agenda do celular.');renderCal();return}
+  let cals=[];try{cals=JSON.parse(AB.listCalendars()||'[]')}catch(e){}
+  if(!cals.length){toast('Nenhuma agenda encontrada no celular.');return}
+  const pick=cals.find(c=>c.primary)||cals.find(c=>/@gmail\.com$/.test(c.account))||cals[0];
+  cfg.cal={id:String(pick.id),name:pick.name};saveCfg();
+  const fut=list().filter(x=>x.date>=today());
+  fut.forEach(x=>calSync(x));
+  renderCal();render();
+  toast(fut.length===1?'1 horário enviado para a agenda do celular':fut.length?fut.length+' horários enviados para a agenda do celular':'Agenda do celular conectada');
+};
+function renderCal(){
+  const box=$('#calBox');
+  if(!AB){
+    $('#calTxt').textContent='Abrindo pelo app Agenda Girassol no Android, cada horário vai sozinho para a agenda do celular, com aviso. Aqui no navegador, use o botão “Google Agenda” em cada horário.';
+    $('#calOn').classList.add('hide');$('#btnCal').classList.add('hide');$('#btnCalOff').classList.add('hide');return;
+  }
+  const on=calOn();
+  $('#calTxt').textContent=on?'Conectada. Cada horário marcado, alterado ou excluído aqui muda também na agenda do celular, e os compromissos de lá aparecem no seu dia.':'Conecte para que cada horário vá sozinho para a agenda do celular (a mesma do Google Agenda), com aviso antes.';
+  $('#calOn').classList.toggle('hide',!on);$('#btnCal').classList.toggle('hide',on);$('#btnCalOff').classList.toggle('hide',!on);
+  if(on){
+    let cals=[];try{cals=JSON.parse(AB.listCalendars()||'[]')}catch(e){}
+    $('#cCal').innerHTML=cals.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name+(c.account&&c.account!==c.name?' ('+c.account+')':''))+'</option>').join('');
+    $('#cCal').value=String(cfg.cal.id);$('#cRem').value=String(cfg.rem);
+  }
+}
+$('#btnCal').addEventListener('click',()=>{try{AB.requestCalendar()}catch(e){toast('Não foi possível pedir acesso à agenda.')}});
+$('#btnCalOff').addEventListener('click',()=>{cfg.cal=null;saveCfg();renderCal();render();toast('Agenda do celular desconectada')});
+
+/* ---------- salvar ---------- */
+const clean=it=>{const c=Object.assign({},it);delete c.local;return c};
+function saveLocal(){LS.set('ag.items',items)}
+async function put(it,quiet){
+  if(!online)it.local=true;
+  items[it.id]=it;
+  calSync(it);
+  saveLocal();if(!quiet)render();
+  if(online){try{await db.doc(base+'/'+it.id).set(clean(it))}catch(e){it.local=true;saveLocal();toast(e&&e.code==='quota_exceeded'?'Espaço da conta cheio; salvo só neste aparelho.':'Sem conexão; salvo neste aparelho.')}}
+}
+async function remove(id){
+  const it=items[id];if(!it)return;
+  delete items[id];calDel(it);saveLocal();render();
+  toast('Agendamento de '+it.name+' excluído',()=>{const b=Object.assign({},it);delete b.ev;put(b)});
+  if(online){try{await db.doc(base+'/'+id).delete()}catch(e){}}
+}
+async function saveCfg(){LS.set('ag.cfg',cfg);if(online){try{await db.doc(base+'/_config').set(cfg)}catch(e){}}}
+function setSync(s){$('#sync').textContent=AB?(calOn()?'Ligada ao celular':'Salvo no celular'):s==='on'?'Salvo na sua conta':s==='local'?'Salvo neste aparelho':'Conectando…'}
+
+/* ---------- desenho ---------- */
+const list=()=>Object.keys(items).map(k=>items[k]).filter(x=>x&&x.date&&x.time);
+const byTime=(a,b)=>(a.date+a.time).localeCompare(b.date+b.time);
+const ST={marcado:'Marcado',confirmado:'Confirmado',feito:'Atendido',faltou:'Faltou'};
+function clashes(it){
+  const s=toMin(it.time),e=s+(+it.dur||60);
+  const a=list().filter(o=>o.id!==it.id&&o.date===it.date&&o.status!=='faltou'&&toMin(o.time)<e&&toMin(o.time)+(+o.dur||60)>s).map(o=>({name:o.name,time:o.time,end:endT(o)}));
+  extEvents(it.date).filter(x=>!x.allDay&&toMin(x.time)<e&&toMin(x.time)+x.dur>s).forEach(x=>a.push({name:x.title,time:x.time,end:x.end}));
+  return a;
+}
+function card(it,showDate){
+  const c=clashes(it);
+  return '<article class="ap'+(it.status==='feito'?' done':'')+'">'+
+   '<div class="t">'+esc(it.time)+'<small>até '+esc(endT(it))+'</small></div>'+
+   '<div><button class="n" data-edit="'+esc(it.id)+'"><span>'+esc(it.name)+'</span><span class="st '+esc(it.status)+'">'+esc(ST[it.status]||'Marcado')+'</span></button>'+
+   '<div class="meta">'+[showDate?cap(shortDate(it.date)):'',it.svc,it.phone?fmtPhone(it.phone):'sem telefone',it.price?'R$ '+it.price:'',it.note].filter(Boolean).map(esc).join(' · ')+'</div>'+
+   (c.length?'<div class="clash">Choca com '+c.map(o=>esc(o.name)+' ('+esc(o.time)+')').join(', ')+'</div>':'')+
+   '<div class="acts">'+(it.phone?'<a class="wa" href="'+esc(waUrl(it.phone,fill(cfg.conf,it)))+'" target="_blank" rel="noopener">'+WA+'Confirmar</a><a href="'+esc(waUrl(it.phone,fill(cfg.lemb,it)))+'" target="_blank" rel="noopener">Lembrete</a>':'')+
+   '<button data-st="'+esc(it.id)+'">'+(it.status==='confirmado'?'Marcar atendido':it.status==='feito'?'Desfazer':'Já confirmou')+'</button>'+
+   (AB?'':'<a href="'+esc(gcalUrl(it))+'" target="_blank" rel="noopener">Google Agenda</a>')+
+   '<button data-copy="'+esc(it.id)+'">Copiar msg</button></div></div></article>';
+}
+function extCard(x){
+  return '<article class="ap ext"><div class="t">'+(x.allDay?'Dia<small>inteiro</small>':esc(x.time)+'<small>até '+esc(x.end)+'</small>')+'</div><div><div class="n"><span>'+esc(x.title)+'</span><span class="st cal">Agenda do celular</span></div>'+(x.cal?'<div class="meta">'+esc(x.cal)+'</div>':'')+'</div></article>';
+}
+function renderDays(){
+  const t=today(),start=add(pd(sel)<add(new Date(),-7)?pd(sel):new Date(),-7);
+  const counts={};list().forEach(x=>{counts[x.date]=(counts[x.date]||0)+1});
+  let h='';
+  for(let i=0;i<75;i++){const d=add(start,i),s=ymd(d);
+    h+='<button class="d'+(s===t?' today':'')+(s===sel?' on':'')+'" data-day="'+s+'" aria-label="'+esc(longDate(s))+(counts[s]?', '+counts[s]+' horários':'')+'" aria-pressed="'+(s===sel)+'"><small>'+(s===t?'hoje':WDS[d.getDay()])+'</small><strong>'+d.getDate()+'</strong>'+(counts[s]?'<i></i>':'')+'</button>';}
+  const box=$('#days');box.innerHTML=h;
+  const on=box.querySelector('.on');if(on)box.scrollLeft=on.offsetLeft-box.clientWidth/2+on.clientWidth/2;
+}
+function render(){
+  $('#bizName').textContent=cfg.biz||'Agenda Girassol';
+  setSync(online?'on':'local');
+  const L=list();
+  if(tab==='dia'){
+    const day=L.filter(x=>x.date===sel).sort(byTime),ext=extEvents(sel);
+    $('#dayTitle').textContent=rel(sel);
+    const act=day.filter(x=>x.status!=='faltou');
+    const nowT=pad(new Date().getHours())+':'+pad(new Date().getMinutes());
+    const nx=sel===today()?act.find(x=>x.time>=nowT):act[0];
+    const conf=day.filter(x=>x.status==='confirmado').length;
+    let h=rel(sel)!==cap(longDate(sel))?esc(cap(longDate(sel)))+' · ':'';
+    h+=day.length?'<b>'+day.length+' '+(day.length>1?'horários':'horário')+'</b>'+(conf?' · '+conf+' confirmado'+(conf>1?'s':''):'')+(nx?' · próximo às '+esc(nx.time)+' com '+esc(nx.name.split(' ')[0]):''):'Dia livre';
+    if(ext.length)h+=' · '+ext.length+' na agenda do celular';
+    $('#daySum').innerHTML=h;
+  }else if(tab==='prox'){$('#dayTitle').textContent='Próximos';const n=L.filter(x=>x.date>=today()).length;$('#daySum').textContent=n?n+' horários marcados daqui pra frente':'Nada marcado ainda'}
+  else{$('#dayTitle').textContent='Clientes';$('#daySum').textContent=clients().length+' clientes na agenda'}
+  renderDays();
+  const m=$('#main');
+  if(tab==='dia'){
+    const day=L.filter(x=>x.date===sel).map(x=>({k:x.time,h:card(x)}));
+    extEvents(sel).forEach(x=>day.push({k:x.allDay?'00:00':x.time,h:extCard(x)}));
+    day.sort((a,b)=>a.k.localeCompare(b.k));
+    const note=AB&&!calOn()?'<div class="calnote"><span>Ligue a agenda do celular para cada horário virar um compromisso com aviso.</span><button data-opencfg>Ligar</button></div>':'';
+    m.innerHTML=day.length?day.map(x=>x.h).join('')+(L.some(x=>x.date===sel)?'<button class="copyday" id="copyDay">Copiar a agenda deste dia</button>':'')+note:emptyHTML()+note;
+  }else if(tab==='prox'){
+    const up=L.filter(x=>x.date>=today()).sort(byTime);
+    let h='',last='';up.forEach(x=>{if(x.date!==last){h+='<h2 class="grp">'+esc(rel(x.date))+'</h2>';last=x.date}h+=card(x,false)});
+    m.innerHTML=up.length?h:emptyHTML();
+  }else{
+    const cs=clients().filter(c=>!q||(c.name+' '+c.phone).toLowerCase().includes(q.toLowerCase()));
+    const keep=document.activeElement&&document.activeElement.id==='q';
+    m.innerHTML='<input class="search" id="q" type="search" placeholder="Buscar cliente por nome ou número" value="'+esc(q)+'">'+
+     (cs.length?cs.map(c=>'<div class="cl"><div class="av">'+esc((c.name[0]||'?').toUpperCase())+'</div><div><div style="font-weight:800;font-size:17px">'+esc(c.name)+'</div><div class="meta" style="color:var(--mute);font-size:14px">'+esc([c.phone?fmtPhone(c.phone):'sem telefone',c.n+' '+(c.n>1?'atendimentos':'atendimento'),c.next?'próximo: '+cap(shortDate(c.next.date))+' '+c.next.time:'último: '+cap(shortDate(c.last.date))].join(' · '))+'</div>'+
+     '<div class="acts">'+(c.phone?'<a class="wa" href="'+esc(waUrl(c.phone))+'" target="_blank" rel="noopener">'+WA+'Conversar</a>':'')+'<button data-again="'+esc(c.key)+'">Agendar de novo</button></div></div></div>').join(''):'<p class="empty">'+(q?'Ninguém com esse nome ou número.':'Os clientes aparecem aqui depois do primeiro agendamento.')+'</p>');
+    if(keep){const i=$('#q');i.focus();i.setSelectionRange(q.length,q.length)}
+  }
+  $('#cliList').innerHTML=clients().map(c=>'<option value="'+esc(c.name)+'">'+esc(fmtPhone(c.phone))+'</option>').join('');
+  const sv={};L.forEach(x=>{if(x.svc)sv[x.svc]=1});
+  $('#svcList').innerHTML=Object.keys(sv).map(s=>'<option value="'+esc(s)+'">').join('');
+}
+function emptyHTML(){
+  const share=AB?'<li><b>★</b><p>Atalho: num contato do celular ou do WhatsApp, toque em <i>Compartilhar</i> e escolha <i>Agenda Girassol</i>.<br><span>O app abre com nome e número preenchidos.</span></p></li>':'';
+  return '<div class="empty"><svg class="ill" aria-hidden="true"><use href="#sf"/></svg><h2>'+(tab==='dia'?'Nenhum horário neste dia':'Sua agenda está vazia')+'</h2>Toque em <b>Agendar</b> para marcar alguém.'+
+  '<ol class="how"><li><b>1</b><p>No WhatsApp, segure a mensagem do cliente (ou várias) e toque em <i>Copiar</i>.<br><span>Também serve o número copiado do perfil do contato.</span></p></li>'+
+  '<li><b>2</b><p>Aqui, toque em <i>Agendar</i> e cole no quadro “Trazer do WhatsApp”.<br><span>Nome, telefone e o dia e hora que a pessoa pediu entram sozinhos.</span></p></li>'+
+  '<li><b>3</b><p>Salve e toque em <i>Confirmar</i>: o WhatsApp abre na conversa dela com a mensagem pronta.</p></li>'+share+'</ol></div>';
+}
+function clients(){
+  const m={};
+  list().sort(byTime).forEach(x=>{const k=x.phone||('n:'+x.name.toLowerCase());const c=m[k]||(m[k]={key:k,name:x.name,phone:x.phone,n:0,last:x,next:null,svc:x.svc,dur:x.dur});
+    c.n++;c.name=x.name;if(x.date<=today())c.last=x;if(x.date>=today()&&!c.next)c.next=x;c.svc=x.svc||c.svc;c.dur=x.dur||c.dur});
+  return Object.keys(m).map(k=>m[k]).sort((a,b)=>a.name.localeCompare(b.name,'pt'));
+}
+
+/* ---------- formulário ---------- */
+function openForm(it,pre){
+  editId=it?it.id:null;
+  $('#fTitle').textContent=it?'Editar agendamento':'Novo agendamento';
+  $('#btnDel').classList.toggle('hide',!it);
+  $('#waBox').classList.toggle('hide',!!it);
+  const v=it||Object.assign({name:'',phone:'',date:sel<today()?today():sel,time:'',svc:'',dur:cfg.dur,status:'marcado',price:'',note:''},pre||{});
+  $('#fName').value=v.name;$('#fPhone').value=fmtPhone(v.phone);$('#fDate').value=v.date;$('#fTime').value=v.time;
+  $('#fSvc').value=v.svc||'';$('#fDur').value=String(v.dur||60);$('#fStatus').value=v.status||'marcado';$('#fPrice').value=v.price||'';$('#fNote').value=v.note||'';
+  $('#paste').value='';$('#found').classList.add('hide');$('#clash').classList.add('hide');
+  show('#ovForm');$('#form').scrollTop=0;
+}
+function show(s){$(s).classList.remove('hide');document.body.style.overflow='hidden'}
+function hide(s){$(s).classList.add('hide');if(!document.querySelector('.ov:not(.hide)'))document.body.style.overflow=''}
+function checkClash(){
+  const d=$('#fDate').value,t=$('#fTime').value,c=$('#clash');
+  if(!d||!t){c.classList.add('hide');return}
+  const cs=clashes({id:editId,date:d,time:t,dur:+$('#fDur').value});
+  c.classList.toggle('hide',!cs.length);
+  c.textContent=cs.length?'Atenção: esse horário choca com '+cs.map(o=>o.name+' ('+o.time+'–'+o.end+')').join(', ')+'.':'';
+}
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#fName').value.trim(),phone=normPhone($('#fPhone').value),date=$('#fDate').value,time=$('#fTime').value;
+  const miss=[!name&&'#fName',!date&&'#fDate',!time&&'#fTime'].filter(Boolean);
+  if(miss.length){$(miss[0]).focus();toast('Preencha nome, data e hora');return}
+  if($('#fPhone').value.trim()&&!validPhone(phone)){$('#fPhone').focus();toast('Confira o número: falta o DDD?');return}
+  const old=editId&&items[editId];
+  const it={id:editId||uid(),name:name,phone:phone,date:date,time:time,svc:$('#fSvc').value.trim(),dur:+$('#fDur').value,status:$('#fStatus').value,price:$('#fPrice').value.trim(),note:$('#fNote').value.trim(),created:old?old.created:Date.now(),updated:Date.now()};
+  if(old&&old.ev)it.ev=old.ev;
+  sel=date;if(tab==='cli')setTab('dia');
+  put(it);hide('#ovForm');
+  if(!old){
+    $('#aText').textContent=it.name+' · '+cap(longDate(it.date))+' às '+it.time+(it.svc?' · '+it.svc:'')+(calOn()?' · também na agenda do celular':'');
+    $('#aActs').innerHTML=(it.phone?'<a class="wa" href="'+esc(waUrl(it.phone,fill(cfg.conf,it)))+'" target="_blank" rel="noopener">'+WA+'Enviar confirmação no WhatsApp</a>':'<span class="hint">Sem telefone: adicione um para enviar pelo WhatsApp.</span>')+(AB?'':'<a href="'+esc(gcalUrl(it))+'" target="_blank" rel="noopener">Pôr no Google Agenda</a>')+'<button data-copy="'+esc(it.id)+'">Copiar mensagem</button>';
+    show('#ovAfter');
+  }else toast('Alterações salvas');
+});
+['#fDate','#fTime','#fDur'].forEach(s=>$(s).addEventListener('change',checkClash));
+$('#fPhone').addEventListener('blur',()=>{const p=normPhone($('#fPhone').value);if(validPhone(p))$('#fPhone').value=fmtPhone(p)});
+$('#fName').addEventListener('change',()=>{
+  const n=$('#fName').value.trim().toLowerCase(),c=clients().find(c=>c.name.toLowerCase()===n);
+  if(c){if(!$('#fPhone').value&&c.phone)$('#fPhone').value=fmtPhone(c.phone);if(!$('#fSvc').value&&c.svc)$('#fSvc').value=c.svc}
+});
+let pt;$('#paste').addEventListener('input',()=>{clearTimeout(pt);pt=setTimeout(()=>applyFound(parseText($('#paste').value)),250)});
+$('#file').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const t=await f.text();e.target.value='';
+  applyFound(parseText(/BEGIN:VCARD/i.test(t)?t:t.split('\n').slice(-200).join('\n')));
+});
+if(AB){
+  $('#btnContacts').classList.remove('hide');
+  $('#btnContacts').addEventListener('click',()=>{try{AB.pickContact()}catch(e){toast('Não deu para abrir os contatos.')}});
+  $('#waHelp').textContent='Cole o que copiou da conversa, escolha dos contatos do celular, ou compartilhe um contato direto para o app. Nome, telefone e o dia e hora pedidos entram sozinhos.';
+}else if('contacts' in navigator&&'select' in navigator.contacts){
+  const b=$('#btnContacts');b.classList.remove('hide');
+  b.addEventListener('click',async()=>{
+    try{const r=await navigator.contacts.select(['name','tel'],{multiple:false});
+      if(r&&r[0])applyFound({name:(r[0].name||[])[0]||'',phone:normPhone((r[0].tel||[])[0]||'')});}
+    catch(err){b.classList.add('hide');toast('Os contatos não abriram aqui. Cole o número copiado do WhatsApp.')}
+  });
+}
+window.onContactPicked=function(n,p){applyFound({name:n||'',phone:normPhone(p||'')})};
+window.onShared=function(t){
+  if($('#ovForm').classList.contains('hide')||editId)openForm();
+  $('#paste').value=t;applyFound(parseText(t));
+};
+window.onBack=function(){
+  const o=document.querySelector('.ov:not(.hide)');
+  if(o){hide('#'+o.id);return true}
+  if(tab!=='dia'){setTab('dia');return true}
+  if(sel!==today()){sel=today();render();return true}
+  return false;
+};
+window.onResume=function(){extCache={};if(document.querySelector('.ov:not(.hide)'))return;render()};
+$('#btnDel').addEventListener('click',()=>{const id=editId;hide('#ovForm');remove(id)});
+
+/* ---------- ajustes e backup ---------- */
+function openCfg(){$('#cBiz').value=cfg.biz;$('#cConf').value=cfg.conf;$('#cLemb').value=cfg.lemb;$('#cDur').value=String(cfg.dur);$('#cDDD').value=cfg.ddd;renderCal();show('#ovCfg')}
+$('#btnCfg').addEventListener('click',openCfg);
+$('#cfgForm').addEventListener('submit',e=>{e.preventDefault();
+  const prevCal=cfg.cal,prevRem=cfg.rem;
+  cfg=Object.assign({},cfg,{biz:$('#cBiz').value.trim(),conf:$('#cConf').value.trim()||DEF.conf,lemb:$('#cLemb').value.trim()||DEF.lemb,dur:+$('#cDur').value,ddd:$('#cDDD').value.replace(/\D/g,'').slice(0,2)});
+  if(calOn()){
+    const id=$('#cCal').value,opt=$('#cCal').selectedOptions[0];
+    cfg.rem=+$('#cRem').value;
+    if(id&&id!==String(prevCal.id)){
+      list().filter(x=>x.ev).forEach(x=>{calDel(x);delete x.ev});
+      cfg.cal={id:id,name:opt?opt.textContent:''};
+    }
+    if(id!==String(prevCal&&prevCal.id)||cfg.rem!==prevRem)list().filter(x=>x.date>=today()).forEach(x=>calSync(x));
+    saveLocal();
+  }
+  saveCfg();hide('#ovCfg');render();toast('Ajustes salvos')});
+$('#btnBackup').addEventListener('click',()=>{
+  const data=JSON.stringify({app:'agenda-girassol',v:1,saved:new Date().toISOString(),cfg:Object.assign({},cfg,{cal:null}),items:list().map(clean)});
+  const name='agenda-girassol-backup-'+today()+'.json';
+  if(AB){try{AB.saveFile(name,data);return}catch(e){}}
+  if(!inClaude){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Backup salvo em Downloads');return}catch(e){}}
+  copy(data,'Backup copiado. Cole num bloco de notas ou mande para você mesmo.');
+});
+$('#restore').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;e.target.value='';
+  let d;try{d=JSON.parse(await f.text())}catch(x){toast('Esse arquivo não é um backup da agenda.');return}
+  if(!d||!Array.isArray(d.items)){toast('Esse arquivo não é um backup da agenda.');return}
+  let n=0;
+  for(const raw of d.items){
+    if(!raw||!raw.id||!raw.date||!raw.time||!raw.name)continue;
+    const cur=items[raw.id];
+    if(cur&&(cur.updated||0)>=(raw.updated||0))continue;
+    const it=Object.assign({},raw);if(cur&&cur.ev)it.ev=cur.ev;else delete it.ev;
+    await put(it,true);n++;
+  }
+  if(d.cfg){const keep={cal:cfg.cal,rem:cfg.rem};cfg=Object.assign({},DEF,d.cfg,keep);saveCfg()}
+  hide('#ovCfg');render();toast(n?n+' agendamentos restaurados':'Nada novo nesse backup');
+});
+
+/* ---------- toques ---------- */
+function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));render()}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)setTab(b.dataset.t)});
+$('#days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(b){sel=b.dataset.day;if(tab!=='dia')setTab('dia');else render()}});
+$('#prev').addEventListener('click',()=>$('#days').scrollBy({left:-$('#days').clientWidth*.8,behavior:'smooth'}));
+$('#next').addEventListener('click',()=>$('#days').scrollBy({left:$('#days').clientWidth*.8,behavior:'smooth'}));
+$('#jump').addEventListener('change',e=>{if(e.target.value){sel=e.target.value;setTab('dia')}});
+$('#fab').addEventListener('click',()=>openForm());
+document.addEventListener('click',e=>{
+  const t=e.target;let b;
+  if(t.closest('[data-close]')){hide('#'+t.closest('.ov').id);return}
+  if(t.classList.contains('ov')){hide('#'+t.id);return}
+  if(t.closest('[data-opencfg]')){openCfg();return}
+  if((b=t.closest('[data-edit]'))){openForm(items[b.dataset.edit]);return}
+  if((b=t.closest('[data-st]'))){const it=Object.assign({},items[b.dataset.st]);it.status=it.status==='confirmado'?'feito':'confirmado';it.updated=Date.now();put(it);return}
+  if((b=t.closest('[data-copy]'))){const it=items[b.dataset.copy];if(it)copy(fill(cfg.conf,it),'Mensagem copiada. Cole no WhatsApp.');return}
+  if((b=t.closest('[data-again]'))){const c=clients().find(c=>c.key===b.dataset.again);if(c)openForm(null,{name:c.name,phone:c.phone,svc:c.svc||'',dur:c.dur||cfg.dur,date:sel<today()?today():sel});return}
+  if(t.id==='copyDay'){const day=list().filter(x=>x.date===sel).sort(byTime);copy(cap(longDate(sel))+'\n'+day.map(x=>x.time+' – '+x.name+(x.svc?' ('+x.svc+')':'')+(x.status==='confirmado'?' ✓':'')).join('\n'),'Agenda do dia copiada')}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.querySelector('.ov:not(.hide)');if(o)hide('#'+o.id)}});
+async function copy(text,msg){
+  if(AB&&AB.copyText){try{AB.copyText(text);toast(msg);return}catch(e){}}
+  try{await navigator.clipboard.writeText(text);toast(msg)}catch(err){
+  const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}ta.remove();toast(ok?msg:'Não deu para copiar aqui.')}}
+let tt;function toast(msg,undo){
+  const el=$('#toast'),b=$('#toastBtn');$('#toastMsg').textContent=msg;el.classList.remove('hide');
+  b.classList.toggle('hide',!undo);b.onclick=()=>{el.classList.add('hide');if(undo)undo()};
+  clearTimeout(tt);tt=setTimeout(()=>el.classList.add('hide'),undo?6000:3200);
+}
+window.appToast=toast;
+
+/* ---------- conta Claude (só na versão web) ---------- */
+render();
+if(!AB&&inClaude){
+  setSync('wait');
+  (async()=>{
+    const timer=setTimeout(()=>setSync('local'),10000);
+    try{
+      const r=await Promise.all([claude.use('user'),claude.use('db')]);
+      const id=r[0]&&r[1]?await r[0].id():null;
+      if(!id){clearTimeout(timer);setSync('local');return}
+      db=r[1];base='data/users/'+id;
+      db.collection(base).onSnapshot(snap=>{
+        const next={};let c=null;
+        snap.docs.forEach(s=>{const v=s.data();if(!v)return;if(s.id==='_config'){c=v;return}next[s.id]=Object.assign({},v,{id:s.id})});
+        Object.keys(items).forEach(k=>{const it=items[k];if(it.local&&!next[it.id])next[it.id]=it});
+        if(!snap.metadata.fromCache){
+          clearTimeout(timer);online=true;
+          if(!firstServer){firstServer=true;
+            (async()=>{for(const k of Object.keys(next)){const it=next[k];if(it.local){try{await db.doc(base+'/'+it.id).set(clean(it));delete it.local}catch(e){}}}saveLocal()})();
+            if(!c&&LS.get('ag.cfg',null))db.doc(base+'/_config').set(cfg).catch(()=>{});
+          }
+        }
+        if(c){cfg=Object.assign({},DEF,c);LS.set('ag.cfg',cfg)}
+        items=next;saveLocal();render();
+      },()=>{clearTimeout(timer);online=false;setSync('local')});
+    }catch(e){clearTimeout(timer);setSync('local')}
+  })();
+}else setSync('local');
+}
+</script>
+</body>
+</html>

@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,7 +20,16 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk AgendaGirassol.apk
       - uses: actions/upload-artifact@v4
         with:
           name: AgendaGirassol-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: AgendaGirassol.apk
+      - name: Publicar para baixar no celular
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view app --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create app --repo "$GITHUB_REPOSITORY" --title "Agenda Girassol" \
+              --notes "Toque em AgendaGirassol.apk para baixar e instalar no celular Android."
+          gh release upload app AgendaGirassol.apk --repo "$GITHUB_REPOSITORY" --clobber
